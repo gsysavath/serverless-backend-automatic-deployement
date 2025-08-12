@@ -29,3 +29,17 @@ resource "aws_route_table_association" "app-assoc-rt-private" {
   subnet_id      = aws_subnet.private-subnet.id
   route_table_id = aws_route_table.app-rt-private.id
 }
+
+#Secure resources route table 
+resource "aws_route_table" "app-rt-secure" {
+  vpc_id = aws_vpc.main.id
+  tags = {
+    Name = "app-rt-secure"
+  }
+}
+
+#Secure resource route table assoc 
+resource "aws_route_table_association" "app-assoc-rt-secure" {
+  subnet_id      = aws_subnet.secure-subnet.id
+  route_table_id = aws_route_table.app-rt-secure.id
+}

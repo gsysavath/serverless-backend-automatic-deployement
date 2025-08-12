@@ -20,9 +20,8 @@ resource "aws_internet_gateway" "app-igw" {
 #Subnets
 resource "aws_subnet" "public-subnet" {
   vpc_id            = aws_vpc.main.id
-  cidr_block        = "10.0.0.16/28"
+  cidr_block        = "10.0.0.32/28"
   availability_zone = "us-west-1a"
-  #map_public_ip_on_launch = true
 
   tags = {
     Name = "external-facing-resources"
@@ -37,5 +36,16 @@ resource "aws_subnet" "private-subnet" {
 
   tags = {
     Name = "internal-facing-resources"
+  }
+}
+
+resource "aws_subnet" "secure-subnet" {
+  vpc_id                  = aws_vpc.main.id
+  cidr_block              = "10.0.0.16/28"
+  availability_zone       = "us-west-1a"
+  map_public_ip_on_launch = false
+
+  tags = {
+    Name = "secure-resources"
   }
 }
