@@ -43,3 +43,8 @@ resource "aws_route_table_association" "app-assoc-rt-secure" {
   subnet_id      = aws_subnet.secure-subnet.id
   route_table_id = aws_route_table.app-rt-secure.id
 }
+
+resource "aws_route_table_association" "app-assoc-rt-secure2" {
+  subnet_id      = aws_subnet.secure-subnet2.id
+  route_table_id = aws_route_table.app-rt-secure.id
+}

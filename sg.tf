@@ -14,7 +14,7 @@ resource "aws_security_group_rule" "private-subnet-inbound" {
   from_port         = 0
   to_port           = 0
   protocol          = "-1"
-  cidr_blocks       = ["10.0.0.32/28", "10.0.0.16/28"]
+  cidr_blocks       = ["10.0.0.48/28", "10.0.0.16/28"]
   security_group_id = aws_security_group.backend-lambda-sg.id
 }
 
@@ -24,7 +24,7 @@ resource "aws_security_group_rule" "private-subnet-outbound" {
   from_port         = 0
   to_port           = 0
   protocol          = "-1"
-  cidr_blocks       = ["10.0.0.32/28", "10.0.0.16/28"]
+  cidr_blocks       = ["10.0.0.48/28", "10.0.0.16/28"]
   security_group_id = aws_security_group.backend-lambda-sg.id
 }
 
@@ -45,7 +45,7 @@ resource "aws_security_group_rule" "secure-subnet-inbound" {
   from_port         = 0
   to_port           = 0
   protocol          = "-1"
-  cidr_blocks       = ["10.0.0.0/28"]
+  cidr_blocks       = ["10.0.0.0/28", "10.0.0.32/28"]
   security_group_id = aws_security_group.db-sg.id
 }
 
@@ -55,6 +55,6 @@ resource "aws_security_group_rule" "secure-subnet-outbound" {
   from_port         = 0
   to_port           = 0
   protocol          = "-1"
-  cidr_blocks       = ["10.0.0.0/28"]
+  cidr_blocks       = ["10.0.0.0/28", "10.0.0.32/28"]
   security_group_id = aws_security_group.db-sg.id
 }
