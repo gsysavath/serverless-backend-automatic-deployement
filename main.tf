@@ -6,10 +6,12 @@ terraform {
       version = "~> 5.0"
     }
     archive = {
-      source = "hashicorp/archive"
+      source  = "hashicorp/archive"
+      version = "~> 2.7.1"
     }
     null = {
-      source = "hashicrop/null"
+      source  = "hashicrop/null"
+      version = "~> 3.2.4"
     }
   }
 }
