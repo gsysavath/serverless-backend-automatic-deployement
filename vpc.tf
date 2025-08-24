@@ -10,7 +10,7 @@ resource "aws_vpc" "main" {
 }
 
 #Internet Gateway 
-resource "aws_internet_gateway" "app-igw" {
+resource "aws_internet_gateway" "app_igw" {
   vpc_id = aws_vpc.main.id
   tags = {
     Name = "app-igw"
@@ -18,7 +18,7 @@ resource "aws_internet_gateway" "app-igw" {
 }
 
 #Subnets
-resource "aws_subnet" "public-subnet" {
+resource "aws_subnet" "public_subnet" {
   vpc_id            = aws_vpc.main.id
   cidr_block        = "10.0.0.48/28"
   availability_zone = "us-west-1a"
@@ -28,7 +28,7 @@ resource "aws_subnet" "public-subnet" {
   }
 }
 
-resource "aws_subnet" "private-subnet" {
+resource "aws_subnet" "private_subnet" {
   vpc_id                  = aws_vpc.main.id
   cidr_block              = "10.0.0.0/28"
   availability_zone       = "us-west-1a"
@@ -39,7 +39,7 @@ resource "aws_subnet" "private-subnet" {
   }
 }
 
-resource "aws_subnet" "secure-subnet" {
+resource "aws_subnet" "secure_subnet" {
   vpc_id                  = aws_vpc.main.id
   cidr_block              = "10.0.0.16/28"
   availability_zone       = "us-west-1a"
@@ -50,7 +50,7 @@ resource "aws_subnet" "secure-subnet" {
   }
 }
 
-resource "aws_subnet" "secure-subnet2" {
+resource "aws_subnet" "secure_subnet2" {
   vpc_id                  = aws_vpc.main.id
   cidr_block              = "10.0.0.32/28"
   availability_zone       = "us-west-1b"
@@ -62,11 +62,11 @@ resource "aws_subnet" "secure-subnet2" {
 }
 
 #subnet group for multi_AZ deployement used by RDS 
-resource "aws_db_subnet_group" "secure-subnet-group" {
+resource "aws_db_subnet_group" "secure_subnet_group" {
   name = "secure-subnet-group"
   subnet_ids = [
-    aws_subnet.secure-subnet.id,
-    aws_subnet.secure-subnet2.id
+    aws_subnet.secure_subnet.id,
+    aws_subnet.secure_subnet2.id
   ]
 
   tags = {

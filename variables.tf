@@ -1,10 +1,11 @@
-variable "rds_creds" {
-  description = "Map containing the credentials"
+variable "rds_admin_creds" {
+  description = "Map containing the admin credentials for db"
   type        = map(string)
-  default = {
-    username = ""
-    password = ""
-  }
-  sensitive = true
+  sensitive   = true
 }
 
+variable "rds_user" {
+  description = "Map containing the user credentials for db"
+  type        = map(string)
+  sensitive   = true
+}
