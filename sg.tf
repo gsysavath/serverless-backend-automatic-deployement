@@ -83,6 +83,7 @@ resource "aws_security_group" "ssm_endpoint_sg" {
   }
 }
 
+#sg for initialization lambda
 resource "aws_security_group" "init_function_sg" {
   vpc_id      = aws_vpc.main.id
   name        = "App-sg-init-lambda"

@@ -11,7 +11,7 @@ resource "aws_ssm_parameter" "app_db_admin_password" {
   description = "Password for admin access to aurora instance"
   type        = "SecureString"
   value       = var.rds_admin_creds.password
-  key_id      = "alias/aws/ssm"
+  key_id      = "alias/aws/ssm" #Replace with own KMS key if possible
 }
 
 resource "aws_ssm_parameter" "app_db_user_username" {
@@ -19,7 +19,7 @@ resource "aws_ssm_parameter" "app_db_user_username" {
   description = "Username for basic access to aurora instance"
   type        = "SecureString"
   value       = var.rds_user.username
-  key_id      = "alias/aws/ssm"
+  key_id      = "alias/aws/ssm" #Replace with own KMS key if possible
 }
 
 resource "aws_ssm_parameter" "app_db_user_password" {
@@ -27,7 +27,7 @@ resource "aws_ssm_parameter" "app_db_user_password" {
   description = "Password for basic access to aurora instance"
   type        = "SecureString"
   value       = var.rds_user.password
-  key_id      = "alias/aws/ssm"
+  key_id      = "alias/aws/ssm" #Replace with own KMS key if possible
 }
 
 resource "aws_ssm_parameter" "app_db_uri" {
