@@ -1,9 +1,18 @@
 data "aws_region" "current" {}
 
+locals {
+  ssm_endpoints = [
+    "ssm",
+    "kms"
+  ]
+}
+
 resource "aws_vpc_endpoint" "ssm_parameter_store_endpoint" {
+  for_each           = toset(local.ssm_endpoints)
   vpc_id             = aws_vpc.main.id
-  service_name       = "com.amazonaws.${data.aws_region.current.name}.ssm"
-  subnet_ids         = [aws_subnet.private_subnet, aws_subnet.secure_subnet]
+  vpc_endpoint_type  = "Interface"
+  service_name       = "com.amazonaws.${data.aws_region.current.name}.${each.key}"
+  subnet_ids         = [aws_subnet.secure_subnet.id]
   security_group_ids = [aws_security_group.ssm_endpoint_sg.id]
 
   private_dns_enabled = true

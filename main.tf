@@ -10,7 +10,7 @@ terraform {
       version = "~> 2.7.1"
     }
     null = {
-      source  = "hashicrop/null"
+      source  = "hashicorp/null"
       version = "~> 3.2.4"
     }
   }

@@ -3,15 +3,10 @@ resource "aws_cloudwatch_event_rule" "rds_cluster_online" {
   description = "triggers initial setup lambda as soon as RDS cluster goes online"
   event_pattern = jsonencode({
     "source" : ["aws.rds"],
-    "detail-type" : ["RDS DB Cluster Event"],
+    "detail-type" : ["RDS DB Instance Event"],
     "detail" : {
-      "EventCategories" : ["availability"],
-      "SourceType" : ["DBCluster"],
-      "SourceIdentifier" : ["${aws_rds_cluster.aurora_cluster.name}"],
-      "Message" : [{
-        "prefix" : "DB cluster ${aws_rds_cluster.aurora_cluster.name} is now available"
-
-      }]
+      "SourceIdentifier" : ["aurora-instance"], #string literal to prevent cycle
+      "Message" : ["DB instance created"]
     }
   })
 }

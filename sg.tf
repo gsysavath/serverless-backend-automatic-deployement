@@ -45,7 +45,7 @@ resource "aws_security_group_rule" "secure_subnet_inbound" {
   from_port         = 3306
   to_port           = 3306
   protocol          = "tcp"
-  cidr_blocks       = ["10.0.0.0/28", "10.0.0.32/28"]
+  cidr_blocks       = ["10.0.0.0/28", "10.0.0.32/28", "10.0.0.16/28"]
   security_group_id = aws_security_group.db_sg.id
 }
 
@@ -55,7 +55,7 @@ resource "aws_security_group_rule" "secure_subnet_outbound" {
   from_port         = 0
   to_port           = 0
   protocol          = "-1"
-  cidr_blocks       = ["10.0.0.0/28", "10.0.0.32/28"]
+  cidr_blocks       = ["10.0.0.0/28", "10.0.0.32/28", "10.0.0.16/28"]
   security_group_id = aws_security_group.db_sg.id
 }
 
@@ -92,13 +92,13 @@ resource "aws_security_group" "init_function_sg" {
     from_port   = 443
     to_port     = 443
     protocol    = "tcp"
-    cidr_blocks = ["10.0.0.16/28"]
+    cidr_blocks = ["10.0.0.16/28", ]
   }
 
   egress {
     from_port   = 3306
     to_port     = 3306
     protocol    = "tcp"
-    cidr_blocks = ["10.0.0.16/28"]
+    cidr_blocks = ["10.0.0.16/28", "10.0.0.32/28"]
   }
 }

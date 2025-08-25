@@ -18,7 +18,7 @@ import (
 
 const (
 	maxRetries      = 5
-	initialWaitTime = 2 * time.Second
+	initialWaitTime = time.Second
 )
 
 func handler() error {
@@ -45,6 +45,11 @@ func handler() error {
 		log.Fatalf("Failed to retrieve parameters: %v", err)
 	}
 
+	outputMap := make(map[string]string)
+	for _, param := range output.Parameters {
+		outputMap[*param.Name] = *param.Value
+	}
+
 	// fetching RDS URI with retry logic
 	connSuccess := false
 	waitTime := initialWaitTime
@@ -64,16 +69,17 @@ func handler() error {
 		}
 
 		if ctx.Err() != nil {
-			log.Panicf("Lambda timeout reached")
+			log.Fatalf("Lambda timeout reached")
 			break
 		}
-
-		tries++
-		log.Printf("Waiting %v seconds before retrying", waitTime)
-		time.Sleep(waitTime)
-		waitTime *= 2 // exponential wait time
+		if !connSuccess {
+			tries++
+			log.Printf("Waiting %v before retrying", waitTime)
+			time.Sleep(waitTime)
+			waitTime *= 2 // exponential wait time
+		}
 	}
-	connectAndInitDatabase(*output.Parameters[0].Value, *output.Parameters[1].Value, *output.Parameters[2].Value, *output.Parameters[3].Value, *dbEndpoint.Parameter.Value)
+	connectAndInitDatabase(outputMap["/app/db-admin-username"], outputMap["/app/db-admin-password"], outputMap["/app/db-user-username"], outputMap["/app/db-user-password"], *dbEndpoint.Parameter.Value)
 
 	log.Println("Successfully initialized database")
 
@@ -81,28 +87,35 @@ func handler() error {
 }
 
 func connectAndInitDatabase(adminName string, adminPass string, user string, userPass string, uri string) {
-	login := adminName + ":" + adminPass + "@tcp" + uri + ":3306/"
+	login := adminName + ":" + adminPass + "@tcp(" + uri + ":3306)/mysql"
 	db, err := sql.Open("mysql", login)
 	if err != nil {
 		log.Fatalf("Failed to connect to the db at %s", uri)
 	}
 	defer db.Close()
 
-	createDbQuery := "CREATE DATABASE IF  NOT EXISTS appdb;"
+	err = db.Ping()
+	if err != nil {
+		log.Fatalf("Ping failed: %v", err)
+	}
+
+	log.Println("Successfully connected to MySQL")
+
+	createDbQuery := "CREATE DATABASE IF NOT EXISTS app_db;"
 	_, err = db.Exec(createDbQuery)
 	if err != nil {
-		log.Fatal("Failed to create initial database")
+		log.Fatalf("Failed to create initial database: %v", err)
 	}
 
 	// create user and grant persm for appdb
-	createUserQuery := "CREATE USER ?@? IDENTIFIED BY ?;"
-	_, err = db.Exec(createUserQuery, user, uri, userPass)
+	createUserQuery := "CREATE USER '" + user + "'@'" + uri + "' IDENTIFIED BY '" + userPass + "';"
+	_, err = db.Exec(createUserQuery)
 	if err != nil {
-		log.Fatal("Failed to create user")
+		log.Fatalf("Failed to create user: %v", err)
 	}
 
-	grantPrivQuery := "GRANT SELECT, INSERT, UPDATE, DELETE ON appdb.* TO ?@?;"
-	_, err = db.Exec(grantPrivQuery, user, uri)
+	grantPrivQuery := "GRANT SELECT, INSERT, UPDATE, DELETE ON app_db.* TO '" + user + "'@'" + uri + "';"
+	_, err = db.Exec(grantPrivQuery)
 	if err != nil {
 		log.Fatalf("Failed to grant privileges to %s", user)
 	}

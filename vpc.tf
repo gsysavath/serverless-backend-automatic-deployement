@@ -53,7 +53,7 @@ resource "aws_subnet" "secure_subnet" {
 resource "aws_subnet" "secure_subnet2" {
   vpc_id                  = aws_vpc.main.id
   cidr_block              = "10.0.0.32/28"
-  availability_zone       = "us-west-1b"
+  availability_zone       = "us-west-1c"
   map_public_ip_on_launch = false
 
   tags = {
